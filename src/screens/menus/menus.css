@@ -1,0 +1,110 @@
+/* 5. 메뉴 관리 — 값은 Figma 5.1.x 프레임 그대로(토큰만). 12/03 v3: 흰 판 두 개(카테고리 280 | 메뉴) */
+
+/* ── 왼쪽 카테고리 판(280 · 위 8 · 옆 20 · 아래 16 · 간격 24) ── */
+.menus-cats {
+  display: flex; flex-direction: column; gap: var(--spacing-24); flex: none; width: var(--layout-sub-pane-width); min-height: 0;
+  padding: var(--spacing-8) var(--spacing-20) var(--spacing-16); background: var(--background-default); border-radius: var(--radius-lg); overflow: hidden;
+}
+/* 쪽 제목 줄 높이 84 = 위 20 + 64(제목 가운데) — Figma 5.1.4 Head/Toolbar */
+.menus-cats__head .toolbar { min-height: calc(var(--spacing-20) + var(--height-lg) + var(--spacing-16)); }
+.menus-cats__table { flex: none; }
+/* 개수 칸 40 = 옆 여백 20+20이라 글자 자리가 0 — Figma처럼 글자를 넘쳐 보이게 해요(두 자리도 ⋯ 칸 앞에서 끝나요) */
+.menus-td-count .ds-td__text { overflow: visible; text-overflow: clip; }
+/* ⋯ 칸 48: 버튼 32 가운데(위 16), 아래 선은 줄 끝까지 이어요(12/03 시안 수정) */
+.menus-td-more { padding: 0; align-items: center; justify-content: center; }
+.menus-td-more > * { transform: none; }
+
+/* ── 오른쪽 메뉴 판 ── */
+.menus-list { position: relative; }
+.m-filters .menus__divider { align-self: center; }
+
+/* 표: 길면 표 안에서 스크롤 · 머리글은 위에 붙어요(머리글 배경이 반투명이라 흰 바탕을 깔아요) */
+.menus-table { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+.menus-table__head { position: sticky; top: 0; z-index: 2; background: var(--background-default); }
+
+/* 손잡이 — Icon/drag-handle 20 · Tertiary */
+.menus-handle {
+  display: flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px;
+  color: var(--icon-tertiary); cursor: grab; touch-action: none; border-radius: var(--radius-sm);
+}
+.menus-handle:active { cursor: grabbing; }
+/* 끄는 동안만: 끄는 줄은 위로 띄우고 나머지는 부드럽게 비켜요 */
+[data-reorder-row] { transition: transform 150ms ease-out; }
+[data-reorder-row].menus-row--dragging { position: relative; z-index: 3; transition: none; box-shadow: var(--effect-shadow-large-shadow); background: var(--background-default); }
+
+.menus__empty { display: flex; align-items: center; justify-content: center; padding-top: var(--spacing-40); }
+.menus__empty .ds-result { width: 375px; }
+
+/* 스낵바: 본문 왼쪽 아래(내비 오른쪽 + 20 · 아래 24) — 5.1.13 */
+.menus__snack { position: absolute; z-index: 50; left: var(--spacing-20); bottom: var(--spacing-24); }
+.menus__snack--m { left: 50%; transform: translateX(-50%); bottom: 96px; }
+.menus__snack--m-detail { left: 50%; transform: translateX(-50%); bottom: 152px; }
+
+/* ── 모바일 줄: 손잡이 20 · 글 · 스위치 50 (간격 12) ── */
+.menus-m-row { background: var(--background-default); }
+.menus-m-row__open { display: flex; flex: 1 1 0; min-width: 0; align-self: stretch; align-items: center; text-align: left; }
+.menus-m-row__title { display: flex; align-items: center; gap: var(--spacing-8); min-width: 0; }
+/* 마지막 줄 스위치가 + 버튼에 가리지 않게 아래를 비워요(+ 56 + 위아래 여백) */
+.menus-m-body { padding-bottom: calc(var(--height-xl) + var(--spacing-40)); }
+/* FAB — Figma 5.1.1·2.3.1 모바일 + 버튼은 그림자 없음 */
+
+/* ── 상세 ── */
+.menu-tabs { flex: none; }
+.menu-pane__scroll { gap: var(--spacing-20); }
+.menu-photo { display: flex; align-items: center; gap: var(--spacing-16); flex: none; }
+.menu-photo__text { display: flex; flex-direction: column; gap: var(--spacing-8); flex: 1 1 0; min-width: 0; align-items: flex-start; }
+.menu-show { display: flex; flex-direction: column; flex: none; }
+.menu-show__row { padding: var(--spacing-12) 0; }
+.menu-preview { overflow: hidden; border: var(--border-thin) solid var(--border-default); border-radius: var(--radius-lg); flex: none; }
+.menu-groups { gap: var(--spacing-4); }
+.menu-groups .menu-groups__item { padding: var(--spacing-16) 0; }
+
+/* 상세 아래 버튼 줄: [삭제 96 | 저장하기] (5.1.11) */
+.menu-footer { display: flex; gap: var(--spacing-8); }
+.menu-footer .menu-footer__delete { flex: none; width: auto; min-width: var(--button-min-width); }
+.menu-footer .menu-footer__save { flex: 1 1 0; min-width: 0; }
+
+/* 카테고리 고르는 칸(DS Text Input L + chevron-down) */
+.menus-select { width: 100%; cursor: pointer; text-align: left; }
+.menus-select__value { flex: 1 1 0; min-width: 0; color: var(--text-primary); }
+.menus-select__value--empty { color: var(--text-quaternary); }
+.menus-select__icon { color: var(--icon-primary); }
+
+/* ── 모바일 상세(5.1.11 모바일): 제목 / 위 선 + 칸(간격 4) / 위 선 + 고객 앱 ── */
+.menus-m-detail { gap: var(--spacing-16); }
+.menus-m-detail__titles { display: flex; flex-direction: column; gap: var(--spacing-4); }
+.menus-m-detail__content {
+  display: flex; flex-direction: column; gap: var(--spacing-20);
+  padding-top: var(--spacing-16); border-top: var(--border-thin) solid var(--border-default);
+}
+.menus-m-detail__fields { display: flex; flex-direction: column; gap: var(--spacing-4); }
+.menus-m-detail__app { padding-top: var(--spacing-20); border-top: var(--border-thin) solid var(--border-default); gap: var(--spacing-4); }
+.menus-m-detail__app .d-section__head { padding-bottom: var(--spacing-4); min-height: 0; }
+.menus-m-cta .menus-m-cta__delete { flex: 1 1 0; min-width: 0; }
+/* .menus-m-cta__save: 짝 버튼 폭은 DS 규칙(ds.css)을 따라요 */
+
+/* ── 5.1.3 옵션 그룹 창 ── */
+.og-dialog { max-height: calc(100vh - var(--spacing-40)); overflow-y: auto; }
+.og-options { display: flex; flex-direction: column; gap: var(--spacing-8); }
+.og-options__head, .og-option { display: flex; align-items: center; gap: var(--spacing-8); }
+.og-options__head { color: var(--text-secondary); }
+.og-options__handle { width: 20px; flex: none; }
+.og-col-name { flex: 1 1 0; min-width: 0; }
+.og-col-price { width: 140px; flex: none; }
+.og-col-default { display: flex; align-items: center; justify-content: center; width: 48px; height: var(--height-lg); flex: none; }
+.og-options__head .og-col-default { height: auto; }
+.og-col-delete { width: var(--button-height-m); flex: none; }
+.og-option .ds-radio { gap: 0; }
+.og-option.menus-row--dragging { box-shadow: none; }
+.og-max { width: 140px; }
+.dialog__buttons > .ds-btn.og-delete { flex: none; width: auto; min-width: var(--button-min-width); }
+/* 모바일(시안 없음): 창 폭이 좁아서 칸 사이를 4로 줄이고 금액·기본 칸을 줄여요 */
+@media (max-width: 767px) {
+  .og-options__head, .og-option { gap: var(--spacing-4); }
+  .og-option .ds-input { padding: 0 var(--spacing-12); }
+  .og-col-price { width: 96px; }
+  .og-col-default { width: 28px; }
+}
+
+/* 옵션 그룹 줄: Figma List Item 글자는 Content 안 x=0.5 자리라 0.5px 옮겨 맞춰요(5.1.14~5.1.17) */
+.menu-groups .ds-list-item__content > * { transform: translateX(0.5px); }

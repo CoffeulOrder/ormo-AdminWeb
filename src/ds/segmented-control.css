@@ -1,0 +1,14 @@
+/* DS Segmented Control — M: 높이 48 · 안쪽 4 · 모서리 14 / 항목 40 · 모서리 10 · S: 38 · 3 · 10 / 항목 32 · 8 */
+.ds-segmented { display: flex; align-items: center; gap: var(--spacing-4); background: var(--fill-neutral-weak); }
+.ds-segmented--m { height: var(--height-lg); padding: var(--spacing-4); border-radius: var(--control-radius-48); }
+.ds-segmented--s { height: var(--segmented-height-s); padding: var(--segmented-inset-s); border-radius: var(--segmented-radius-s); }
+.ds-segmented__item {
+  display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-width: 0;
+  padding: 0 var(--spacing-12); color: var(--text-tertiary);
+  transition: background-color 120ms ease-out;
+}
+.ds-segmented--m .ds-segmented__item { height: var(--height-md); border-radius: var(--segmented-item-radius); }
+.ds-segmented--s .ds-segmented__item { height: var(--height-xs); border-radius: var(--segmented-item-radius-s); }
+.ds-segmented__item--selected { background: var(--background-default); color: var(--text-strong); box-shadow: var(--effect-shadow-small-shadow); }
+.ds-segmented__item:disabled { color: var(--text-quaternary); cursor: default; }
+.ds-segmented__item:not(:disabled):not(.ds-segmented__item--selected):active { background: var(--fill-pressed); }

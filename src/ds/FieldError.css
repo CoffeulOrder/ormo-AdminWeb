@@ -1,0 +1,4 @@
+/* DS Field / Invalid 메시지(Field__1515_31548 · Message: 아이콘 16 · 간격 4 · 가운데 맞춤) */
+.ds-field-error { display: flex; align-items: center; gap: var(--spacing-4); color: var(--text-danger); }
+.ds-field-error .ds-icon { color: var(--icon-danger); }
+.ds-field-error__text { flex: 1 1 0; min-width: 0; }

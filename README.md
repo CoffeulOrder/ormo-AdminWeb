@@ -9,7 +9,7 @@ Figma `UIUX Design` › `Design [관리자 웹]` (섹션 '관리자 웹 · 보�
 ```bash
 npm install
 npm run dev        # http://localhost:5180
-npm run build      # dist/
+npm run build && npm run start   # 운영 빌드 실행(Next.js 서버)
 ```
 
 베타 전이라 서버 대신 `src/data/fixtures.ts`의 가짜 데이터(시안에 적힌 값 그대로)를 써요. 서버가 붙으면 `src/data/store.ts`의 `actions`와 `useDB()`만 API로 바꾸면 돼요.
@@ -21,7 +21,8 @@ npm run build      # dist/
 | `src/styles/tokens.css` | Figma DS 변수 → CSS 변수 (자동 생성: `node tools/gen-tokens.mjs`) |
 | `src/ds/` | DS 부품(Action Button · Chip · Badge · Text Input · Field · Tabs · Callout · Switch · Table · Snackbar …) |
 | `src/layout/` | 화면 틀(내비 240/72 · 모바일 위 바 + 덮개 내비), 상세 패널 440, 가운데 창, 칩 메뉴 |
-| `src/pages/` | 로그인 · 대시보드 · 주문 · 정산 · 매장 · 사장님 · 메뉴 · 학교 · 회원 · 관리자 · 정책 |
+| `src/screens/` | 로그인 · 대시보드 · 주문 · 정산 · 매장 · 사장님 · 메뉴 · 학교 · 회원 · 관리자 · 정책 |
+| `src/app/` | Next.js App Router 라우트(각 주소 → `src/screens/`의 화면을 렌더) |
 | `src/auth/` | 역할 · 권한 · 라우트 가드(`docs/AUTH.md`) |
 | `figma-export/` | Figma에서 내보낸 화면 트리·PNG·DS 부품·변수 (비교 기준) |
 | `tools/` | 내보내기 받는 서버, 토큰 생성, 화면 비교(`visual.mjs`), 연결 검사(`flows.mjs`) |

@@ -1,0 +1,288 @@
+/* 자동 생성 — tools/gen-tokens.mjs (Figma ORMO DS 변수 172개). 직접 고치지 말고 다시 생성하세요. */
+:root {
+  --font-family-base: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  /* Font Family/Base: Pretendard */
+  /* Font Weight/Bold: Bold */
+  /* Font Weight/Medium: Medium */
+  /* Font Weight/Regular: Regular */
+  /* Font Weight/Semibold: SemiBold */
+  --blue-500: #298dff; /* Base/Blue/Blue 500 */
+  --blue-600: #0f7bf2; /* Base/Blue/Blue 600 */
+  --blue-700: #006bdf; /* Base/Blue/Blue 700 */
+  --orso-blue: #298dff; /* Base/Brand/ORSO Blue */
+  --green-400: #15c47e; /* Base/Green/Green 400 */
+  --green-500: #03b26c; /* Base/Green/Green 500 */
+  --green-600: #02a262; /* Base/Green/Green 600 */
+  --green-700: #029359; /* Base/Green/Green 700 */
+  --grey-opacity-300: rgba(0, 29, 58, 0.18); /* Base/Grey Opacity/Grey Opacity 300 */
+  --grey-opacity-400: rgba(0, 25, 54, 0.31); /* Base/Grey Opacity/Grey Opacity 400 */
+  --grey-opacity-500: rgba(3, 24, 50, 0.46); /* Base/Grey Opacity/Grey Opacity 500 */
+  --grey-opacity-600: rgba(0, 19, 43, 0.58); /* Base/Grey Opacity/Grey Opacity 600 */
+  --grey-100: #f2f4f6; /* Base/Grey/Grey 100 */
+  --grey-300: #d1d6db; /* Base/Grey/Grey 300 */
+  --grey-400: #b0b8c1; /* Base/Grey/Grey 400 */
+  --grey-700: #4e5968; /* Base/Grey/Grey 700 */
+  --grey-800: #333d4b; /* Base/Grey/Grey 800 */
+  --grey-900: #191f28; /* Base/Grey/Grey 900 */
+  --grey-opacity-100: rgba(2, 32, 71, 0.05); /* Base/Grey/Grey Opacity/Grey Opacity 100 */
+  --grey-opacity-200: rgba(0, 27, 55, 0.1); /* Base/Grey/Grey Opacity/Grey Opacity 200 */
+  --grey-opacity-50: rgba(0, 23, 51, 0.02); /* Base/Grey/Grey Opacity/Grey Opacity 50 */
+  --grey-opacity-700: rgba(3, 18, 40, 0.7); /* Base/Grey/Grey Opacity/Grey Opacity 700 */
+  --grey-opacity-800: rgba(0, 12, 30, 0.8); /* Base/Grey/Grey Opacity/Grey Opacity 800 */
+  --purple-50: #f9f0fc; /* Base/Purple/Purple 50 */
+  --purple-500: #a234c7; /* Base/Purple/Purple 500 */
+  --purple-600: #9128b4; /* Base/Purple/Purple 600 */
+  --red-500: #f04452; /* Base/Red/Red 500 */
+  --red-600: #e42939; /* Base/Red/Red 600 */
+  --static-white: #ffffff; /* Base/Static/Static White */
+  --static-white-opacity-100: rgba(217, 217, 255, 0.11); /* Base/Static/Static White Opacity/Static White Opacity 100 */
+  --static-white-opacity-200: rgba(222, 222, 255, 0.19); /* Base/Static/Static White Opacity/Static White Opacity 200 */
+  --static-white-opacity-500: rgba(242, 242, 255, 0.47); /* Base/Static/Static White Opacity/Static White Opacity 500 */
+  --white: #ffffff; /* Base/Static/White */
+  --teal-400: #30b6b6; /* Base/Teal/Teal 400 */
+  --teal-50: #edf8f8; /* Base/Teal/Teal 50 */
+  --teal-500: #18a5a5; /* Base/Teal/Teal 500 */
+  --teal-600: #109595; /* Base/Teal/Teal 600 */
+  --teal-700: #0c8585; /* Base/Teal/Teal 700 */
+  --yellow-500: #ffc342; /* Base/Yellow/Yellow 500 */
+  --yellow-600: #ffb331; /* Base/Yellow/Yellow 600 */
+  --yellow-700: #faa131; /* Base/Yellow/Yellow 700 */
+  --yellow-800: #ee8f11; /* Base/Yellow/Yellow 800 */
+  --yellow-900: #dd7d02; /* Base/Yellow/Yellow 900 */
+  --background-default: #ffffff; /* Semantic/Background/Default */
+  --background-dim: rgba(0, 0, 0, 0.2); /* Semantic/Background/Dim */
+  --background-floated: #ffffff; /* Semantic/Background/Floated */
+  --background-lower: #f2f4f6; /* Semantic/Background/Lower */
+  --background-upper: rgba(0, 23, 51, 0.02); /* Semantic/Background/Upper */
+  --border-default: rgba(0, 27, 55, 0.1); /* Semantic/Border/Default */
+  --fill-brand: #298dff; /* Semantic/Fill/Brand */
+  --fill-brand-weak: rgba(41, 141, 255, 0.16); /* Semantic/Fill/Brand Weak */
+  --fill-danger: #f04452; /* Semantic/Fill/Danger */
+  --fill-danger-weak: rgba(240, 68, 82, 0.16); /* Semantic/Fill/Danger Weak */
+  --fill-inverse: #ffffff; /* Semantic/Fill/Inverse */
+  --fill-inverse-weak: rgba(222, 222, 255, 0.19); /* Semantic/Fill/Inverse Weak */
+  --fill-neutral: #4e5968; /* Semantic/Fill/Neutral */
+  --fill-neutral-weak: rgba(7, 25, 76, 0.05); /* Semantic/Fill/Neutral Weak */
+  --fill-pressed: rgba(2, 32, 71, 0.05); /* Semantic/Fill/Pressed */
+  --fill-success: #03b26c; /* Semantic/Fill/Success */
+  --fill-success-weak: rgba(2, 162, 98, 0.16); /* Semantic/Fill/Success Weak */
+  --fill-warning: #ffc342; /* Semantic/Fill/Warning */
+  --fill-warning-weak: rgba(255, 179, 49, 0.16); /* Semantic/Fill/Warning Weak */
+  --icon-brand: #298dff; /* Semantic/Icon/Brand */
+  --icon-danger: #e42939; /* Semantic/Icon/Danger */
+  --icon-disabled: rgba(0, 29, 58, 0.18); /* Semantic/Icon/Disabled */
+  --icon-info: #109595; /* Semantic/Icon/Info */
+  --icon-on-fill: #ffffff; /* Semantic/Icon/On Fill */
+  --icon-primary: rgba(0, 19, 43, 0.58); /* Semantic/Icon/Primary */
+  --icon-quaternary: rgba(0, 29, 58, 0.18); /* Semantic/Icon/Quaternary */
+  --icon-secondary: rgba(3, 24, 50, 0.46); /* Semantic/Icon/Secondary */
+  --icon-strong: #191f28; /* Semantic/Icon/Strong */
+  --icon-success: #02a262; /* Semantic/Icon/Success */
+  --icon-tertiary: rgba(0, 25, 54, 0.31); /* Semantic/Icon/Tertiary */
+  --icon-warning: #ee8f11; /* Semantic/Icon/Warning */
+  --shadow-medium: rgba(0, 29, 58, 0.18); /* Semantic/Shadow/Medium */
+  --shadow-tiny: rgba(0, 27, 55, 0.1); /* Semantic/Shadow/Tiny */
+  --shadow-weak: rgba(0, 27, 55, 0.1); /* Semantic/Shadow/Weak */
+  --text-brand: #006bdf; /* Semantic/Text/Brand */
+  --text-danger: #e42939; /* Semantic/Text/Danger */
+  --text-on-fill: #ffffff; /* Semantic/Text/On Fill */
+  --text-on-fill-warning: rgba(0, 12, 30, 0.8); /* Semantic/Text/On Fill Warning */
+  --text-primary: rgba(0, 12, 30, 0.8); /* Semantic/Text/Primary */
+  --text-quaternary: rgba(3, 24, 50, 0.46); /* Semantic/Text/Quaternary */
+  --text-secondary: rgba(3, 18, 40, 0.7); /* Semantic/Text/Secondary */
+  --text-strong: #191f28; /* Semantic/Text/Strong */
+  --text-success: #029359; /* Semantic/Text/Success */
+  --text-tertiary: rgba(0, 19, 43, 0.58); /* Semantic/Text/Tertiary */
+  --text-warning: #dd7d02; /* Semantic/Text/Warning */
+  --border-thick: 2px; /* Border/border-thick */
+  --border-thin: 1px; /* Border/border-thin */
+  --badge-height-l: 28px; /* Component/badge-height-l */
+  --badge-height-m: 24px; /* Component/badge-height-m */
+  --button-height-m: 38px; /* Component/button-height-m */
+  --button-padding-s: 10px; /* Component/button-padding-s */
+  --button-padding-xl: 28px; /* Component/button-padding-xl */
+  --control-radius-32: 8px; /* Component/control-radius-32 */
+  --control-radius-38: 10px; /* Component/control-radius-38 */
+  --control-radius-40: 12px; /* Component/control-radius-40 */
+  --control-radius-48: 14px; /* Component/control-radius-48 */
+  --control-radius-56: 16px; /* Component/control-radius-56 */
+  --field-height-l: 56px; /* Component/field-height-l */
+  --field-height-m: 48px; /* Component/field-height-m */
+  --menu-width: 240px; /* Component/menu-width */
+  --result-asset-size: 60px; /* Component/result-asset-size */
+  --row-height: 48px; /* Component/row-height */
+  --segmented-height-s: 38px; /* Component/segmented-height-s */
+  --segmented-inset-s: 3px; /* Component/segmented-inset-s */
+  --segmented-item-radius: 10px; /* Component/segmented-item-radius */
+  --segmented-item-radius-s: 8px; /* Component/segmented-item-radius-s */
+  --segmented-radius-s: 10px; /* Component/segmented-radius-s */
+  --switch-height-m: 30px; /* Component/switch-height-m */
+  --switch-inset: 3px; /* Component/switch-inset */
+  --switch-width-l: 56px; /* Component/switch-width-l */
+  --switch-width-m: 50px; /* Component/switch-width-m */
+  --tab-height-l: 51px; /* Component/tab-height-l */
+  --tab-height-s: 38px; /* Component/tab-height-s */
+  --tab-padding-fluid: 8px; /* Component/tab-padding-fluid */
+  --body-lg: 18px; /* Font Size/body-lg */
+  --body-md: 16px; /* Font Size/body-md */
+  --body-sm: 14px; /* Font Size/body-sm */
+  --body-xl: 20px; /* Font Size/body-xl */
+  --body-xs: 12px; /* Font Size/body-xs */
+  --display-sm: 30px; /* Font Size/display-sm */
+  --display-xs: 24px; /* Font Size/display-xs */
+  --height-2xs: 24px; /* Height/height-2xs */
+  --height-lg: 48px; /* Height/height-lg */
+  --height-md: 40px; /* Height/height-md */
+  --height-sm: 36px; /* Height/height-sm */
+  --height-textarea: 120px; /* Height/height-textarea */
+  --height-xl: 56px; /* Height/height-xl */
+  --height-xs: 32px; /* Height/height-xs */
+  --icon-lg: 24px; /* Icon/icon-lg */
+  --icon-md: 20px; /* Icon/icon-md */
+  --icon-sm: 16px; /* Icon/icon-sm */
+  --icon-xl: 32px; /* Icon/icon-xl */
+  --icon-xs: 12px; /* Icon/icon-xs */
+  --page-margin: 24px; /* Layout/page-margin */
+  --radius-10: 10px; /* Radius/radius-10 */
+  --radius-14: 14px; /* Radius/radius-14 */
+  --radius-2xl: 24px; /* Radius/radius-2xl */
+  --radius-full: 999px; /* Radius/radius-full */
+  --radius-lg: 16px; /* Radius/radius-lg */
+  --radius-md: 12px; /* Radius/radius-md */
+  --radius-none: 0px; /* Radius/radius-none */
+  --radius-sm: 8px; /* Radius/radius-sm */
+  --radius-xl: 20px; /* Radius/radius-xl */
+  --spacing-0: 0px; /* Spacing/spacing-0 */
+  --spacing-12: 12px; /* Spacing/spacing-12 */
+  --spacing-16: 16px; /* Spacing/spacing-16 */
+  --spacing-2: 2px; /* Spacing/spacing-2 */
+  --spacing-20: 20px; /* Spacing/spacing-20 */
+  --spacing-24: 24px; /* Spacing/spacing-24 */
+  --spacing-32: 32px; /* Spacing/spacing-32 */
+  --spacing-4: 4px; /* Spacing/spacing-4 */
+  --spacing-40: 40px; /* Spacing/spacing-40 */
+  --spacing-8: 8px; /* Spacing/spacing-8 */
+  --layout-nav-width: 240px;
+  --layout-nav-rail-width: 72px;
+  --layout-top-bar-height-mobile: 56px;
+  --layout-detail-width: 440px;
+  --layout-dialog-width: 560px;
+  --layout-drawer-width: 280px;
+  --layout-sub-pane-width: 280px; /* Layout/sub-pane-width — 목록 옆 보조 목록 판(카테고리) */
+  --button-min-width: 96px; /* Component/button-min-width — 버튼 두 개가 나란할 때 보조 버튼 최소 폭 */
+  --effect-shadow-small-shadow: 0px 1px 4px 0px rgba(0, 27, 55, 0.1), 0px 2px 8px 0px rgba(0, 27, 55, 0.1);
+  --effect-shadow-large-shadow: 0px 8px 32px 0px rgba(0, 29, 58, 0.18);
+  --effect-blur-toast-shadow: none;
+  --effect-blur-toast-blur: 15px;
+  --effect-shadow-medium-shadow: 0px 4px 16px 0px rgba(0, 27, 55, 0.1);
+  --effect-blur-toast-top-shadow: 0px 2px 30px 0px rgba(0, 27, 55, 0.1);
+  --effect-blur-toast-top-blur: 15px;
+}
+/* Figma에서 Color 컬렉션을 Dark 모드로 둔 레이어(예: 선택된 칩의 ⌄)에 붙여요 */
+.mode-dark {
+  --blue-500: #298dff;
+  --blue-600: #379dfe;
+  --blue-700: #59b2fe;
+  --orso-blue: #298dff;
+  --green-400: #13a065;
+  --green-500: #16bb76;
+  --green-600: #26cf88;
+  --green-700: #4ee4a6;
+  --grey-opacity-300: rgba(224, 224, 255, 0.27);
+  --grey-opacity-400: rgba(232, 232, 253, 0.36);
+  --grey-opacity-500: rgba(242, 242, 255, 0.47);
+  --grey-opacity-600: rgba(248, 248, 255, 0.6);
+  --grey-100: #2c2c35;
+  --grey-300: #4d4d59;
+  --grey-400: #62626d;
+  --grey-700: #c3c3c6;
+  --grey-800: #e4e4e5;
+  --grey-900: #ffffff;
+  --grey-opacity-100: rgba(217, 217, 255, 0.11);
+  --grey-opacity-200: rgba(222, 222, 255, 0.19);
+  --grey-opacity-50: rgba(209, 209, 253, 0.05);
+  --grey-opacity-700: rgba(253, 253, 255, 0.75);
+  --grey-opacity-800: rgba(253, 253, 254, 0.89);
+  --purple-50: #3f2447;
+  --purple-500: #ae3dd1;
+  --purple-600: #c353e5;
+  --red-500: #f04251;
+  --red-600: #fa616d;
+  --static-white: #ffffff;
+  --static-white-opacity-100: rgba(217, 217, 255, 0.11);
+  --static-white-opacity-200: rgba(222, 222, 255, 0.19);
+  --static-white-opacity-500: rgba(242, 242, 255, 0.47);
+  --white: #ffffff;
+  --teal-400: #26939a;
+  --teal-50: #203537;
+  --teal-500: #2eaab2;
+  --teal-600: #43bec7;
+  --teal-700: #65d4dc;
+  --yellow-500: #ffb134;
+  --yellow-600: #ffc259;
+  --yellow-700: #ffd68a;
+  --yellow-800: #ffe5b2;
+  --yellow-900: #fff1d4;
+  --background-default: #17171c;
+  --background-dim: rgba(0, 0, 0, 0.56);
+  --background-floated: #202027;
+  --background-lower: #101013;
+  --background-upper: rgba(209, 209, 253, 0.05);
+  --border-default: rgba(217, 217, 255, 0.11);
+  --fill-brand: #298dff;
+  --fill-brand-weak: rgba(41, 141, 255, 0.16);
+  --fill-danger: #f04251;
+  --fill-danger-weak: rgba(240, 68, 82, 0.16);
+  --fill-inverse: #ffffff;
+  --fill-inverse-weak: rgba(222, 222, 255, 0.19);
+  --fill-neutral: #62626d;
+  --fill-neutral-weak: rgba(217, 217, 255, 0.11);
+  --fill-pressed: rgba(217, 217, 255, 0.11);
+  --fill-success: #16bb76;
+  --fill-success-weak: rgba(2, 162, 98, 0.16);
+  --fill-warning: #ffb134;
+  --fill-warning-weak: rgba(255, 179, 49, 0.16);
+  --icon-brand: #379dfe;
+  --icon-danger: #fa616d;
+  --icon-disabled: rgba(224, 224, 255, 0.27);
+  --icon-info: #43bec7;
+  --icon-on-fill: #ffffff;
+  --icon-primary: rgba(248, 248, 255, 0.6);
+  --icon-quaternary: rgba(224, 224, 255, 0.27);
+  --icon-secondary: rgba(242, 242, 255, 0.47);
+  --icon-strong: #ffffff;
+  --icon-success: #26cf88;
+  --icon-tertiary: rgba(232, 232, 253, 0.36);
+  --icon-warning: #ffd68a;
+  --shadow-medium: rgba(0, 0, 0, 0.5);
+  --shadow-tiny: rgba(0, 0, 0, 0.5);
+  --shadow-weak: rgba(0, 0, 0, 0.5);
+  --text-brand: #379dfe;
+  --text-danger: #fa616d;
+  --text-on-fill: #ffffff;
+  --text-on-fill-warning: rgba(0, 12, 30, 0.8);
+  --text-primary: #e4e4e5;
+  --text-quaternary: rgba(242, 242, 255, 0.47);
+  --text-secondary: rgba(253, 253, 255, 0.75);
+  --text-strong: #ffffff;
+  --text-success: #4ee4a6;
+  --text-tertiary: rgba(248, 248, 255, 0.6);
+  --text-warning: #ffd68a;
+}
+.t-body-lg-bold { font-size: 18px; line-height: 28px; font-weight: 700; letter-spacing: 0em; } /* Body lg/Bold */
+.t-body-lg-regular { font-size: 18px; line-height: 28px; font-weight: 400; letter-spacing: 0em; } /* Body lg/Regular */
+.t-body-lg-semibold { font-size: 18px; line-height: 28px; font-weight: 600; letter-spacing: 0em; } /* Body lg/Semibold */
+.t-body-md-bold { font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0em; } /* Body md/Bold */
+.t-body-md-medium { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: 0em; } /* Body md/Medium */
+.t-body-md-regular { font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: 0em; } /* Body md/Regular */
+.t-body-md-semibold { font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0em; } /* Body md/Semibold */
+.t-body-sm-bold { font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: 0em; } /* Body sm/Bold */
+.t-body-sm-medium { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0em; } /* Body sm/Medium */
+.t-body-sm-regular { font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0em; } /* Body sm/Regular */
+.t-body-sm-semibold { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0em; } /* Body sm/Semibold */
+.t-body-xl-semibold { font-size: 20px; line-height: 30px; font-weight: 600; letter-spacing: 0em; } /* Body xl/Semibold */
+.t-body-xs-bold { font-size: 12px; line-height: 18px; font-weight: 700; letter-spacing: 0em; } /* Body xs/Bold */
+.t-body-xs-medium { font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0em; } /* Body xs/Medium */
+.t-body-xs-regular { font-size: 12px; line-height: 18px; font-weight: 400; letter-spacing: 0em; } /* Body xs/Regular */
+.t-display-sm-semibold { font-size: 30px; line-height: 38px; font-weight: 600; letter-spacing: 0em; } /* Display sm/Semibold */
+.t-display-xs-bold { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: 0em; } /* Display xs/Bold */

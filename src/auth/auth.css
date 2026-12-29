@@ -1,0 +1,5 @@
+/* 권한 없음 화면 — 흰 판(list-pane) 가운데 DS Result. Result 폭 375는 다른 빈 화면과 같아요(새 토큰 제안: layout/result-width) */
+.auth-denied { align-items: center; justify-content: center; }
+.auth-denied .ds-result { width: 375px; max-width: 100%; }
+/* 모바일: 흰 배경 위 · 위 40 · 옆 20 */
+.auth-denied--m { display: flex; flex-direction: column; align-items: center; padding: var(--spacing-40) var(--spacing-20); }

@@ -1,0 +1,47 @@
+/* 4.2 관리자 · 권한 — 색·간격·모서리는 tokens.css 변수만 */
+
+/* 표: 이름 칸 = 이름 + '나' 배지(간격 8) */
+.ad-name { display: flex; align-items: center; gap: var(--spacing-8); min-width: 0; }
+
+/* 상세: 묶음 안 간격 4 · 배지 값은 글 줄 높이(24)에 맞춰요 */
+.ad-detail { display: contents; }
+.ad-detail .d-section { gap: var(--spacing-4); }
+.ad-detail .d-row__value:has(> .ds-badge) { display: flex; align-items: center; }
+
+/* 결과 없음 */
+.ad-empty { display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-height: 0; }
+.ad-empty .ds-result { width: 375px; }
+.m-body .ad-empty { padding-top: var(--spacing-40); }
+
+/* 임시 비밀번호(4.2.4 · 4.2.9 — 2.3.5와 같은 상자): 회색 판 r12 · 위아래 16 · 옆 20 */
+.ad-temp {
+  display: flex; align-items: center; gap: var(--spacing-12);
+  padding: var(--spacing-16) var(--spacing-20); border-radius: var(--radius-md); background: var(--background-lower);
+}
+.ad-temp__text { display: flex; flex-direction: column; gap: var(--spacing-2); flex: 1 1 0; min-width: 0; }
+.ad-temp__value { color: var(--text-primary); word-break: break-all; }
+
+/* 스낵바: 화면 왼쪽 아래(내비 오른쪽 20 · 아래 24) — Figma 4.2.10 · 4.2.11 */
+.ad-snack { left: calc(var(--layout-nav-width) + var(--spacing-20)); bottom: var(--spacing-24); }
+@media (max-width: 1279px) { .ad-snack { left: calc(var(--layout-nav-rail-width) + var(--spacing-20)); } }
+.ad-snack--m { left: 50%; transform: translateX(-50%); bottom: calc(var(--spacing-24) + var(--height-xl) + var(--spacing-16)); }
+.ad-snack--m-detail { left: 50%; transform: translateX(-50%); bottom: 112px; }
+
+/* 모바일 목록: 위 여백 24 · FAB 꺼짐(최대 인원) */
+.ad-m-body { padding-top: var(--spacing-24); }
+
+/* 모바일 상세(시안 없음 — 2.1.2 모바일과 같은 틀) */
+.ad-m-detail { display: flex; flex-direction: column; gap: var(--spacing-16); padding: var(--spacing-24) var(--spacing-20) 152px; }
+.ad-m-detail--no-cta { padding-bottom: var(--spacing-24); }
+.ad-m-detail__titles { display: flex; flex-direction: column; gap: var(--spacing-4); }
+.ad-m-detail__content {
+  display: flex; flex-direction: column; gap: var(--spacing-20);
+  padding-top: var(--spacing-16); border-top: var(--border-thin) solid var(--border-default);
+}
+.ad-m-detail__content .d-section + .d-section { padding-top: var(--spacing-20); border-top: var(--border-thin) solid var(--border-default); }
+
+/* 이름 칸(Figma 'Cell · 가을')은 DS 칸이 아니라 글이 정수 자리(y 20) — 표 칸 0.5px 보정을 빼요 */
+.ds-td > .ad-name { transform: none; }
+
+/* Figma는 한글을 글자 단위로 줄바꿈해요(4.2.3 모바일 '지금 3/명') */
+.ad-wrap { word-break: normal; }

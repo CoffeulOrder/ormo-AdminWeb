@@ -1,0 +1,106 @@
+/* 2.3 매장 — 색·간격·모서리는 tokens.css 변수만. 폭 숫자는 Figma 값 그대로(시각 칸 96, 요일 56) */
+
+/* 목록 */
+.st-empty { display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-height: 0; }
+.st-empty .ds-result { width: 375px; }
+.m-body .st-empty { padding-top: var(--spacing-40); }
+
+/* 스낵바(2.3.11 · 2.3.21 · 2.3.22): 내비 오른쪽 20 · 아래 24 / 모바일 가운데, 하단 버튼이 있으면 그 위 */
+.st-snack { bottom: var(--spacing-24); }
+.st-snack--desktop { left: calc(var(--layout-nav-width) + var(--spacing-20)); }
+.st-snack--tablet { left: calc(var(--layout-nav-rail-width) + var(--spacing-20)); }
+.st-snack--mobile { left: 50%; transform: translateX(-50%); }
+.st-snack--cta { bottom: calc(128px + var(--spacing-24)); }
+
+/* DS Tabs Fixed · S = 양옆 20 */
+.st-tabs { flex: none; }
+
+/* 상세 묶음 */
+.st-stack { display: flex; flex-direction: column; gap: var(--spacing-24); }
+.st-stack--sec4 .d-section,
+.st-tabs ~ .detail-pane__scroll .d-section, .st-mdetail .d-section { gap: var(--spacing-4); }
+.st-label-hug { width: auto; }
+
+/* 고객 앱 스위치 줄(List Item · Trailing Control · 좌우 0) */
+.st-visible { display: flex; flex-direction: column; }
+.st-visible__row { padding: var(--spacing-12) 0; }
+.st-visible__row .ds-list-item__title { color: var(--text-primary); }
+.st-preview { border: var(--border-thin) solid var(--border-default); border-radius: var(--radius-lg); overflow: hidden; }
+.st-preview .ds-store-card { padding: var(--spacing-20); }
+
+/* 수수료 변경 이력(List Item 2줄 · 좌우 0) — 예약 줄은 묶음 안 간격 4 */
+.st-history { display: flex; flex-direction: column; gap: var(--spacing-4); }
+.st-history__item { padding: var(--spacing-16) 0; }
+
+/* 영업시간 */
+.st-hours { display: flex; flex-direction: column; gap: var(--spacing-16); }
+.st-days { display: flex; flex-direction: column; gap: var(--spacing-12); }
+.st-day { display: flex; align-items: center; gap: var(--spacing-8); height: var(--field-height-m); }
+.st-day__name { width: 56px; flex: none; color: var(--text-primary); }
+.st-day .st-time { width: 96px; flex: none; }
+.st-day__to { color: var(--text-tertiary); }
+.st-day__off { color: var(--text-tertiary); }
+.st-day__spacer { flex: 1 1 0; min-width: 0; }
+
+/* 관리 버튼 */
+.st-buttons { display: flex; flex-direction: column; gap: var(--spacing-8); }
+
+/* 창 — 칸은 창 간격(24)을 그대로 써요 */
+.st-form, .st-dialog-fields { display: contents; }
+.st-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-12); align-items: start; }
+.st-seg-label { color: var(--text-secondary); }
+@media (max-width: 767px) { .st-pair { grid-template-columns: 1fr; gap: var(--spacing-24); } }
+
+/* 임시 비밀번호 창(2.3.5) */
+.st-temp {
+  display: flex; align-items: center; gap: var(--spacing-12);
+  padding: var(--spacing-16) var(--spacing-20); border-radius: var(--radius-md); background: var(--background-lower);
+}
+.st-temp__text { display: flex; flex-direction: column; gap: var(--spacing-2); flex: 1 1 0; min-width: 0; }
+.st-temp__value { color: var(--text-primary); word-break: break-all; }
+
+/* 매장 등록 — 단계 표시(지금 단계만 이름) */
+.st-steps { display: flex; align-items: center; gap: var(--spacing-8); flex: none; }
+.st-steps__item { display: flex; flex: none; }
+.st-steps__line { flex: 1 1 0; min-width: 0; height: var(--border-thick); background: var(--border-default); }
+.st-steps__line--on { background: var(--fill-brand); }
+.st-steps .ds-step:not(.ds-step--current) .ds-step__label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+}
+.st-wizard__fields { display: flex; flex-direction: column; gap: var(--spacing-20); }
+.st-wizard__foot { display: flex; align-items: center; gap: var(--spacing-8); }
+.st-wizard__foot > .ds-btn:last-child { flex: 1 1 0; min-width: 0; }
+
+/* 등록 단계 묶음(2.3.15~2.3.19): 제목(Body lg/Bold) 32 + 칸·줄 사이 4 */
+.st-wsec { display: flex; flex-direction: column; gap: var(--spacing-4); }
+.st-wsec__title { min-height: 32px; padding-bottom: var(--spacing-4); color: var(--text-primary); }
+.st-radios { display: flex; flex-direction: column; gap: var(--spacing-4); }
+.st-radio-item { padding: var(--spacing-16) 0; cursor: pointer; }
+.st-radio-item .ds-list-item__title { color: var(--text-primary); }
+/* DS Radio · Size=L(24 · 점 12) — 줄 오른쪽 표시만(누르는 건 줄 전체) */
+.st-radio-item .ds-radio__control { width: 24px; height: 24px; }
+.st-radio-item .ds-radio--on .ds-radio__control::after { left: 6px; top: 6px; width: 12px; height: 12px; }
+.st-radio-item:focus-visible { outline: var(--border-thick) solid var(--blue-500); outline-offset: 2px; border-radius: var(--radius-sm); }
+.st-wempty { padding: var(--spacing-12) 0; }
+
+/* 매장 등록 · 모바일 */
+.st-mwiz { display: flex; flex-direction: column; gap: var(--spacing-16); padding: var(--spacing-16) var(--spacing-20) 152px; }
+.st-mwiz .st-wizard__fields { gap: var(--spacing-16); }
+.st-mwiz__body { display: flex; flex-direction: column; gap: var(--spacing-24); }
+.st-progress { display: flex; flex-direction: column; gap: var(--spacing-8); }
+.st-progress__track { height: var(--spacing-4); border-radius: var(--radius-full); background: var(--fill-neutral-weak); overflow: hidden; }
+.st-progress__fill { height: 100%; border-radius: var(--radius-full); background: var(--fill-brand); }
+/* 짝 버튼 폭은 DS 규칙(ds.css)을 따라요 */
+
+/* 모바일 목록 */
+.st-mlist { border-radius: var(--radius-lg); overflow: hidden; }
+.st-mrow__title { display: flex; align-items: center; gap: var(--spacing-4); min-width: 0; }
+.st-mrow__title .ds-icon { color: var(--icon-secondary); }
+
+/* 모바일 상세(2.3.2 모바일): 제목 아래 선 · 위 16, 묶음마다 위 선 · 위 20 */
+.st-mdetail__content {
+  display: flex; flex-direction: column; gap: var(--spacing-20);
+  padding-top: var(--spacing-16); border-top: var(--border-thin) solid var(--border-default);
+}
+.st-mdetail__content > * + * { padding-top: var(--spacing-20); border-top: var(--border-thin) solid var(--border-default); }
+.st-mdetail__content > .ds-callout + .d-section { border-top: 0; padding-top: 0; }

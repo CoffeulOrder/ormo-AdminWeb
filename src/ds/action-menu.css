@@ -1,0 +1,7 @@
+/* DS Menu(행동 목록) — Menu__1687_6846 · Menu / Item__1687_6838. 틀(.ds-menu)·줄(.ds-menu__item)은 ds.css 것을 그대로 써요. */
+.ds-action-menu__slot { display: contents; }
+.ds-action-menu .ds-menu__item { width: 100%; }
+.ds-action-menu .ds-menu__item .ds-icon { color: var(--icon-secondary); }
+.ds-action-menu .ds-action-menu__item--critical { color: var(--text-danger); }
+.ds-action-menu .ds-action-menu__item--critical .ds-icon { color: var(--icon-danger); }
+.ds-action-menu__divider { display: block; height: var(--border-thin); background: var(--border-default); flex: none; }

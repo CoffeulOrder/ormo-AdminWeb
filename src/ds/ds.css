@@ -1,0 +1,380 @@
+/* ORMO DS 부품 — 값은 전부 Figma DS 변형(figma-export/ds/*.json)에서 옮겼어요. 색·간격·모서리는 tokens.css 변수만 써요. */
+
+.ds-icon { display: block; flex: none; }
+
+/* ───────── Action Button ───────── */
+.ds-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  white-space: nowrap;
+  border: 0;
+  color: var(--text-primary);
+  --btn-icon: var(--icon-primary);
+  transition: background-color 120ms ease-out;
+}
+.ds-btn .ds-icon { color: var(--btn-icon); }
+.ds-btn--full { display: flex; width: 100%; }
+.ds-btn--s { height: var(--height-xs); padding: 0 var(--button-padding-s); gap: var(--spacing-4); border-radius: var(--control-radius-32); }
+.ds-btn--m { height: var(--button-height-m); padding: 0 var(--spacing-16); gap: var(--spacing-4); border-radius: var(--control-radius-38); }
+.ds-btn--l { height: var(--height-lg); padding: 0 var(--spacing-16); gap: var(--spacing-8); border-radius: var(--control-radius-48); }
+.ds-btn--xl { height: var(--height-xl); padding: 0 var(--button-padding-xl); gap: var(--spacing-8); border-radius: var(--control-radius-56); }
+.ds-btn--brand-solid { background: var(--fill-brand); color: var(--text-on-fill); --btn-icon: var(--icon-on-fill); }
+.ds-btn--brand-weak { background: var(--fill-brand-weak); color: var(--text-brand); --btn-icon: var(--icon-brand); }
+.ds-btn--neutral-solid { background: var(--fill-neutral); color: var(--text-on-fill); --btn-icon: var(--icon-on-fill); }
+.ds-btn--neutral-weak { background: var(--fill-neutral-weak); color: var(--text-primary); --btn-icon: var(--icon-primary); }
+.ds-btn--critical-solid { background: var(--fill-danger); color: var(--text-on-fill); --btn-icon: var(--icon-on-fill); }
+.ds-btn--critical-weak { background: var(--fill-danger-weak); color: var(--text-danger); --btn-icon: var(--icon-danger); }
+.ds-btn--outline { background: transparent; border: var(--border-thin) solid var(--grey-opacity-300); color: var(--text-primary); }
+.ds-btn--ghost { background: transparent; color: var(--text-primary); }
+.ds-btn:not(:disabled):active { background-image: linear-gradient(var(--fill-pressed), var(--fill-pressed)); }
+.ds-btn:disabled { background: var(--fill-neutral-weak); color: var(--text-quaternary); --btn-icon: var(--icon-disabled); }
+.ds-btn--outline:disabled { background: transparent; border-color: var(--border-default); }
+.ds-btn--ghost:disabled { background: transparent; }
+.ds-btn--loading > :not(.ds-btn__spinner) { visibility: hidden; }
+.ds-btn__spinner { position: absolute; inset: 0; margin: auto; }
+/* State=Loading: DS Progress Circle(Track = 글자색 옅게 · Range = 글자색) — 채운 버튼은 On Fill, 나머지는 글자색을 따라요 */
+.ds-btn__spinner { border-radius: var(--radius-full); border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; animation: ds-btn-spin 0.8s linear infinite; }
+@keyframes ds-btn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ds-btn__spinner { animation-duration: 2.4s; } }
+
+/* Icon Only */
+.ds-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  background: transparent; color: var(--icon-primary);
+}
+.ds-icon-btn--s { width: var(--height-xs); height: var(--height-xs); border-radius: var(--control-radius-32); }
+.ds-icon-btn--m { width: var(--button-height-m); height: var(--button-height-m); border-radius: var(--control-radius-38); }
+.ds-icon-btn--l { width: var(--height-lg); height: var(--height-lg); border-radius: var(--control-radius-48); }
+.ds-icon-btn--xl { width: var(--height-xl); height: var(--height-xl); border-radius: var(--control-radius-56); }
+.ds-icon-btn--hug { width: auto; }
+.ds-icon-btn--neutral-weak { background: var(--fill-neutral-weak); }
+.ds-icon-btn:not(:disabled):active { background: var(--fill-pressed); }
+.ds-icon-btn:disabled { color: var(--icon-disabled); }
+
+/* ───────── Badge ───────── */
+.ds-badge {
+  display: inline-flex; align-items: center; flex: none; white-space: nowrap;
+  gap: var(--spacing-2); border-radius: var(--radius-full);
+}
+.ds-badge--l { height: var(--badge-height-l); padding: 0 var(--spacing-12); }
+.ds-badge--m { height: var(--badge-height-m); padding: 0 var(--spacing-8); }
+.ds-badge--neutral { background: var(--fill-neutral-weak); color: var(--text-secondary); }
+.ds-badge--brand { background: var(--fill-brand-weak); color: var(--text-brand); }
+.ds-badge--informative { background: var(--teal-50); color: var(--teal-700); }
+.ds-badge--positive { background: var(--fill-success-weak); color: var(--text-success); }
+.ds-badge--warning { background: var(--fill-warning-weak); color: var(--text-warning); }
+.ds-badge--critical { background: var(--fill-danger-weak); color: var(--text-danger); }
+.ds-badge--solid.ds-badge--brand { background: var(--fill-brand); color: var(--text-on-fill); }
+/* 정산 '지급 완료'(초록 Solid) — DS Badge Positive Solid */
+.ds-badge--solid.ds-badge--positive { background: var(--fill-success); color: var(--text-on-fill); }
+
+/* ───────── Chip (Solid) ───────── */
+.ds-chip {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; white-space: nowrap;
+  height: var(--height-md); padding: 0 var(--spacing-16); gap: var(--spacing-4);
+  border-radius: var(--radius-full);
+  background: var(--fill-neutral-weak); color: var(--text-primary);
+}
+.ds-chip .ds-icon { color: var(--icon-primary); }
+.ds-chip:not(:disabled):active { background-image: linear-gradient(var(--fill-pressed), var(--fill-pressed)); }
+.ds-chip--selected { background: var(--fill-neutral); color: var(--text-on-fill); }
+.ds-chip--selected .ds-chip__prefix { color: var(--icon-on-fill); }
+.ds-chip:disabled { color: var(--text-quaternary); }
+
+/* ───────── Text Input (Outline) ───────── */
+.ds-input {
+  display: flex; align-items: center; gap: var(--spacing-8);
+  padding: 0 var(--spacing-16);
+  background: var(--background-default);
+  border: var(--border-thin) solid var(--grey-opacity-300);
+  color: var(--text-primary);
+  cursor: text;
+}
+.ds-input--m { height: var(--field-height-m); border-radius: var(--control-radius-48); }
+.ds-input--l { height: var(--field-height-l); border-radius: var(--control-radius-56); }
+.ds-input:focus-within, .ds-input--focused { border: var(--border-thick) solid var(--blue-500); }
+.ds-input--invalid, .ds-input--invalid:focus-within { border: var(--border-thick) solid var(--red-500); }
+.ds-input--disabled { background: var(--fill-neutral-weak); border: var(--border-thin) solid var(--border-default); cursor: default; }
+.ds-input__control {
+  flex: 1 1 0; min-width: 0; height: 24px; padding: 0; border: 0; outline: none; background: transparent;
+  font-size: 16px; line-height: 24px; font-weight: 400; color: var(--text-primary);
+  caret-color: var(--fill-brand);
+}
+.ds-input__control::placeholder { color: var(--text-quaternary); opacity: 1; }
+.ds-input__control:disabled { color: var(--text-quaternary); }
+.ds-input__prefix { color: var(--icon-primary); }
+.ds-input__suffix-text { flex: none; color: var(--text-tertiary); }
+.ds-input__clear { display: inline-flex; flex: none; color: var(--icon-tertiary); }
+
+/* ───────── Textarea ───────── */
+.ds-textarea {
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--spacing-8);
+  height: var(--height-textarea); padding: var(--spacing-12) var(--spacing-16);
+  border: var(--border-thin) solid var(--grey-opacity-300); border-radius: var(--control-radius-48);
+  background: var(--background-default);
+}
+.ds-textarea:focus-within { border: var(--border-thick) solid var(--blue-500); padding: 11px 15px; }
+.ds-textarea--invalid, .ds-textarea--invalid:focus-within { border: var(--border-thick) solid var(--red-500); padding: 11px 15px; }
+.ds-textarea__control {
+  flex: 1 1 auto; min-height: 0; resize: none; border: 0; outline: none; padding: 0; background: transparent;
+  font-size: 16px; line-height: 24px; color: var(--text-primary); caret-color: var(--fill-brand);
+}
+.ds-textarea__control::placeholder { color: var(--text-quaternary); opacity: 1; }
+.ds-textarea__counter { color: var(--text-tertiary); }
+
+/* ───────── Field ───────── */
+.ds-field { display: flex; flex-direction: column; gap: var(--spacing-8); min-width: 0; }
+.ds-field__header { display: flex; gap: var(--spacing-4); color: var(--text-secondary); }
+.ds-field__required { color: var(--text-danger); }
+.ds-field__footer { display: flex; gap: var(--spacing-8); color: var(--text-tertiary); }
+.ds-field__description { flex: 1 1 0; min-width: 0; }
+.ds-field__counter { flex: none; margin-left: auto; }
+.ds-field--invalid .ds-field__description { color: var(--text-danger); }
+.ds-field--disabled .ds-field__header, .ds-field--disabled .ds-field__footer, .ds-field--disabled .ds-field__required { color: var(--text-quaternary); }
+
+/* ───────── Tabs (Fixed) ───────── */
+.ds-tabs {
+  display: flex; padding: 0 var(--spacing-20); background: var(--background-default);
+  box-shadow: inset 0 calc(-1 * var(--border-thin)) 0 var(--border-default);
+}
+.ds-tabs--s { height: var(--tab-height-s); }
+.ds-tab {
+  position: relative; flex: 1 1 0; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0 var(--spacing-8); color: var(--text-tertiary);
+}
+.ds-tab--selected { color: var(--text-primary); }
+.ds-tab__indicator {
+  position: absolute; left: var(--spacing-8); right: var(--spacing-8); bottom: 0; height: 2px;
+  border-radius: var(--radius-full); background: var(--grey-800);
+}
+
+/* ───────── Callout ───────── */
+.ds-callout {
+  display: flex; align-items: flex-start; gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-16); border-radius: var(--radius-lg);
+}
+.ds-callout__content { display: flex; flex-direction: column; gap: var(--spacing-2); flex: 1 1 0; min-width: 0; }
+.ds-callout__desc { color: var(--text-secondary); }
+.ds-callout--neutral { background: var(--fill-neutral-weak); --callout-icon: var(--icon-secondary); --callout-title: var(--text-primary); }
+.ds-callout--informative { background: var(--teal-50); --callout-icon: var(--teal-600); --callout-title: var(--teal-700); }
+.ds-callout--positive { background: var(--fill-success-weak); --callout-icon: var(--icon-success); --callout-title: var(--text-success); }
+.ds-callout--warning { background: var(--fill-warning-weak); --callout-icon: var(--icon-warning); --callout-title: var(--text-warning); }
+.ds-callout--critical { background: var(--fill-danger-weak); --callout-icon: var(--icon-danger); --callout-title: var(--text-danger); }
+.ds-callout .ds-icon { color: var(--callout-icon); }
+.ds-callout__title { color: var(--callout-title); }
+
+/* ───────── Switch ───────── */
+.ds-switch { display: inline-flex; align-items: center; gap: var(--spacing-8); flex: none; }
+.ds-switch__track {
+  display: flex; align-items: center; justify-content: flex-start; flex: none;
+  border-radius: var(--radius-full); background: var(--grey-300);
+  transition: background-color 150ms ease-out;
+}
+.ds-switch--m .ds-switch__track { width: var(--switch-width-m); height: var(--switch-height-m); padding: var(--switch-inset); }
+.ds-switch--l .ds-switch__track { width: var(--switch-width-l); height: 32px; padding: var(--spacing-4); }
+.ds-switch--on .ds-switch__track { background: var(--fill-brand); justify-content: flex-end; }
+.ds-switch__thumb {
+  width: 24px; height: 24px; border-radius: var(--radius-full); background: var(--fill-inverse);
+  box-shadow: var(--effect-shadow-small-shadow);
+}
+.ds-switch:disabled .ds-switch__track { background: var(--fill-neutral-weak); }
+.ds-switch--on:disabled .ds-switch__track { background: var(--fill-brand-weak); }
+
+/* ───────── Checkbox (Circle) · Radio ───────── */
+.ds-check { display: inline-flex; align-items: center; gap: var(--spacing-8); color: var(--text-primary); }
+.ds-check__control {
+  display: flex; align-items: center; justify-content: center; flex: none;
+  width: 24px; height: 24px; border-radius: var(--radius-full);
+  border: var(--border-thick) solid var(--grey-opacity-300); color: var(--grey-opacity-300);
+}
+.ds-check--checked .ds-check__control { border: 0; background: var(--fill-brand); color: var(--static-white); }
+.ds-radio { display: inline-flex; align-items: center; gap: var(--spacing-8); color: var(--text-primary); }
+.ds-radio__control {
+  position: relative; flex: none; width: 20px; height: 20px; border-radius: var(--radius-full);
+  background: var(--background-default); border: var(--border-thick) solid var(--grey-opacity-300);
+}
+.ds-radio--on .ds-radio__control { border: 0; background: var(--fill-brand); }
+.ds-radio--on .ds-radio__control::after {
+  content: ''; position: absolute; left: 6px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--static-white);
+}
+
+/* ───────── List Item ───────── */
+.ds-list-item {
+  display: flex; align-items: center; gap: var(--spacing-12); width: 100%;
+  padding: var(--spacing-16) var(--spacing-24); text-align: left;
+}
+.ds-list-item:not(:disabled):active { background: var(--fill-pressed); }
+.ds-list-item__leading {
+  display: flex; align-items: center; justify-content: center; flex: none;
+  width: 40px; height: 40px; border-radius: var(--radius-full); background: var(--fill-neutral-weak); color: var(--icon-primary);
+}
+.ds-list-item__content { display: flex; flex-direction: column; gap: var(--spacing-2); flex: 1 1 0; min-width: 0; }
+.ds-list-item__title { color: var(--text-primary); }
+.ds-list-item__desc { color: var(--text-tertiary); }
+.ds-list-item__chevron { color: var(--icon-tertiary); }
+
+/* ───────── Snackbar ───────── */
+.ds-snackbar {
+  display: inline-flex; align-items: center; gap: var(--spacing-12);
+  height: var(--height-lg); padding: var(--spacing-12) var(--spacing-20) var(--spacing-12) var(--spacing-16);
+  border-radius: var(--radius-full); background: var(--fill-neutral); color: var(--text-on-fill);
+  -webkit-backdrop-filter: blur(var(--effect-blur-toast-blur)); backdrop-filter: blur(var(--effect-blur-toast-blur));
+  white-space: nowrap;
+}
+.ds-snackbar__icon { position: relative; width: 24px; height: 24px; flex: none; }
+.ds-snackbar__icon::before {
+  content: ''; position: absolute; left: 5px; top: 5px; width: 14px; height: 14px; background: var(--fill-inverse); border-radius: 50%;
+}
+.ds-snackbar__icon .ds-icon { position: relative; color: var(--icon-success); }
+
+/* ───────── Result ───────── */
+.ds-result {
+  display: flex; flex-direction: column; align-items: center; gap: var(--spacing-20);
+  padding: var(--spacing-32) var(--spacing-40) var(--spacing-40); background: var(--background-default); text-align: center;
+}
+.ds-result__asset {
+  display: flex; align-items: center; justify-content: center;
+  width: var(--result-asset-size); height: var(--result-asset-size); border-radius: var(--radius-full);
+  background: var(--fill-neutral-weak); color: var(--icon-tertiary);
+}
+.ds-result__body { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-16); }
+.ds-result__text { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-4); }
+.ds-result__title { color: var(--text-strong); }
+.ds-result__desc { color: var(--text-secondary); }
+.ds-result__buttons { display: flex; gap: var(--spacing-8); }
+
+/* ───────── Scroll Fog ───────── */
+.ds-fog { pointer-events: none; height: 40px; }
+.ds-fog--bottom { background: linear-gradient(to top, var(--background-default), rgba(255, 255, 255, 0)); }
+.ds-fog--top { background: linear-gradient(to bottom, var(--background-default), rgba(255, 255, 255, 0)); }
+
+/* ───────── Bottom CTA ───────── */
+.ds-bottom-cta { display: flex; flex-direction: column; }
+.ds-bottom-cta__container { display: flex; flex-direction: column; padding-bottom: var(--spacing-32); background: var(--background-default); }
+.ds-bottom-cta__buttons { display: flex; gap: var(--spacing-8); padding: 0 var(--spacing-20); }
+.ds-bottom-cta__buttons .ds-btn--xl { padding: 0 var(--spacing-24); }
+/* 12/03 DS 규칙: 버튼 두 개가 나란하면 보조(앞)는 글자 폭 + 최소 폭(--button-min-width), 주(뒤)는 남은 폭을 채워요. 화면마다 고정 폭을 두지 않아요. */
+.ds-btn-pair { display: flex; gap: var(--spacing-8); }
+.ds-bottom-cta__buttons > .ds-btn:not(:only-child):not(:last-child), .ds-btn-pair > .ds-btn:not(:last-child) { flex: none; width: auto; min-width: var(--button-min-width); }
+.ds-bottom-cta__buttons > .ds-btn:last-child:not(:only-child), .ds-btn-pair > .ds-btn:last-child { flex: 1 1 0; min-width: 0; }
+
+/* ───────── Table ───────── */
+.ds-table { display: flex; flex-direction: column; width: 100%; }
+.ds-table__row { display: flex; width: 100%; }
+.ds-th {
+  display: flex; align-items: center; height: 44px; padding: 0 var(--spacing-20) 1px;
+  background: var(--background-upper); box-shadow: inset 0 -1px 0 var(--border-default);
+  color: var(--text-tertiary); white-space: nowrap;
+}
+.ds-th--right { justify-content: flex-end; }
+.ds-td {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--spacing-2);
+  height: 64px; padding: 0 var(--spacing-20) 1px;
+  background: var(--background-default); box-shadow: inset 0 -1px 0 var(--border-default);
+  min-width: 0;
+}
+.ds-td--right { align-items: flex-end; text-align: right; }
+.ds-td--selected { background: var(--fill-neutral-weak); }
+.ds-td__text { color: var(--text-primary); max-width: 100%; }
+.ds-td__sub { color: var(--text-tertiary); max-width: 100%; }
+.ds-table__row--clickable { cursor: pointer; }
+.ds-table__row--clickable:active .ds-td { background-image: linear-gradient(var(--fill-pressed), var(--fill-pressed)); }
+
+/* ───────── Pagination ───────── */
+.ds-pagination { display: flex; align-items: center; justify-content: center; gap: var(--spacing-8); padding: var(--spacing-12) var(--spacing-20); }
+
+/* ───────── Side Nav ───────── */
+.ds-side-nav {
+  display: flex; flex-direction: column; gap: var(--spacing-4); flex: none;
+  height: 100%; padding: var(--spacing-20) var(--spacing-12) var(--spacing-16);
+  background: var(--background-lower); box-shadow: inset calc(-1 * var(--border-thin)) 0 0 var(--border-default);
+}
+.ds-side-nav--expanded { width: var(--layout-nav-width); }
+.ds-side-nav { padding-right: calc(var(--spacing-12) + var(--border-thin)); min-height: 0; overflow: hidden; }
+.ds-side-nav--rail { width: var(--layout-nav-rail-width); align-items: center; }
+/* 메뉴 칸: 로고~빈칸. 창보다 길면 이 칸만 스크롤(계정 줄은 늘 보여요) */
+.ds-side-nav__menu { display: flex; flex-direction: column; gap: var(--spacing-4); flex: 1 1 0; min-height: 0; width: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.ds-side-nav__menu::-webkit-scrollbar { display: none; }
+/* 넘칠 때 아래 끝을 흐리게(빈칸만 있을 땐 보이지 않아요) */
+.ds-side-nav__menu { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--spacing-24)), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - var(--spacing-24)), transparent); }
+.ds-side-nav--rail .ds-side-nav__menu { align-items: center; }
+.ds-side-nav__brand { display: flex; align-items: center; gap: var(--spacing-8); padding: var(--spacing-8) var(--spacing-12) var(--spacing-24); flex: none; }
+.ds-side-nav--rail .ds-side-nav__brand { padding: var(--spacing-8) 0 var(--spacing-24); }
+.ds-side-nav__brand img { display: block; }
+.ds-side-nav__section { display: flex; flex-direction: column; gap: var(--spacing-8); padding: var(--spacing-8) 0 var(--spacing-4); flex: none; }
+.ds-side-nav--expanded .ds-side-nav__section { width: 100%; }
+.ds-side-nav--rail .ds-side-nav__section { width: 48px; padding: var(--spacing-8) 0; }
+.ds-side-nav__divider { height: var(--border-thin); background: var(--border-default); flex: none; }
+.ds-side-nav__label { padding: 0 var(--spacing-12); color: var(--text-tertiary); }
+.ds-side-nav__item {
+  display: flex; align-items: center; gap: var(--spacing-12); flex: none;
+  height: 48px; padding: 0 var(--spacing-12); border-radius: var(--radius-md);
+  color: var(--text-secondary); --nav-icon: var(--icon-secondary);
+}
+.ds-side-nav__item .ds-icon { color: var(--nav-icon); }
+.ds-side-nav--expanded .ds-side-nav__item { width: 100%; }
+.ds-side-nav--rail .ds-side-nav__item { width: 48px; padding: 0; justify-content: center; }
+.ds-side-nav__item--selected { background: var(--fill-brand-weak); color: var(--text-brand); --nav-icon: var(--icon-brand); }
+.ds-side-nav__item:not(.ds-side-nav__item--selected):active { background: var(--fill-pressed); }
+.ds-side-nav__spacer { flex: 1 1 0; }
+.ds-side-nav__account { display: flex; align-items: center; gap: var(--spacing-8); padding: var(--spacing-12); flex: none; }
+.ds-side-nav--expanded .ds-side-nav__account { width: 100%; }
+.ds-side-nav--rail .ds-side-nav__account { padding: var(--spacing-12) 0; gap: var(--spacing-12); }
+.ds-side-nav__avatar { color: var(--icon-tertiary); }
+.ds-side-nav__who { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; }
+.ds-side-nav__name { color: var(--text-primary); }
+.ds-side-nav__role { color: var(--text-tertiary); }
+.ds-side-nav__logout { display: inline-flex; color: var(--icon-tertiary); }
+
+/* ───────── Mobile Top Bar ───────── */
+.ds-top-bar {
+  display: flex; align-items: center; gap: var(--spacing-4); flex: none;
+  height: var(--layout-top-bar-height-mobile); padding: 0 var(--spacing-16) 0 var(--spacing-4);
+  background: var(--background-default); color: var(--text-primary); box-shadow: inset 0 calc(-1 * var(--border-thin)) 0 var(--border-default);
+}
+.ds-top-bar__leading { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; flex: none; color: var(--icon-primary); }
+.ds-top-bar__title { flex: 1 1 0; min-width: 0; }
+
+/* ───────── Stepper Step ───────── */
+.ds-step { display: inline-flex; align-items: center; gap: var(--spacing-8); flex: none; white-space: nowrap; }
+.ds-step__dot {
+  display: flex; align-items: center; justify-content: center; flex: none;
+  width: 24px; height: 24px; border-radius: var(--radius-full); background: var(--fill-brand); color: var(--text-on-fill);
+}
+.ds-step--done .ds-step__label { color: var(--text-secondary); }
+.ds-step--current .ds-step__label { color: var(--text-primary); }
+.ds-step--upcoming .ds-step__dot { background: var(--fill-neutral-weak); color: var(--text-tertiary); }
+.ds-step--upcoming .ds-step__label { color: var(--text-tertiary); }
+
+/* ───────── Dialog · Dim ───────── */
+.ds-dim { position: absolute; inset: 0; background: var(--background-dim); }
+
+/* ───────── Menu ───────── */
+.ds-menu {
+  position: fixed; z-index: 60; display: flex; flex-direction: column; gap: var(--spacing-2);
+  width: 240px; padding: var(--spacing-8) var(--spacing-4);
+  background: var(--background-floated); border: var(--border-thin) solid var(--border-default); border-radius: 20px;
+  box-shadow: 0 4px 16px var(--shadow-medium);
+}
+.ds-menu__item { display: flex; align-items: center; gap: var(--spacing-8); height: 48px; padding: 0 var(--spacing-16); border-radius: var(--radius-md); color: var(--text-primary); }
+.ds-menu__item:active, .ds-menu__item:focus-visible { background: var(--fill-pressed); outline: none; }
+.ds-menu__label { flex: 1 1 0; min-width: 0; text-align: left; }
+.ds-menu__item--selected { color: var(--text-brand); }
+.ds-menu__item--selected .ds-icon { color: var(--icon-brand); }
+/* 표 칸은 높이 63(아래 선 1 제외) 안에서 가운데라 Figma는 글자를 0.5px 자리에 둬요.
+   브라우저는 글자를 정수 자리로 내려 그려서 0.5px 올려 맞춰요. */
+.ds-td > *, .ds-th > * { transform: translateY(-0.5px); }
+
+/* ───────── Stats(지표 줄) ───────── */
+.ds-stats { display: flex; align-items: center; flex: none; }
+.ds-stats__cell {
+  display: flex; flex-direction: column; gap: var(--spacing-4); flex: 1 1 0; min-width: 0; box-sizing: content-box;
+  padding: 0 var(--spacing-20); border-left: var(--border-thin) solid var(--border-default);
+}
+.ds-stats__cell:first-child { padding-left: 0; border-left: 0; }
+.ds-stats__label { color: var(--text-tertiary); }
+.ds-stats__value { color: var(--text-primary); }

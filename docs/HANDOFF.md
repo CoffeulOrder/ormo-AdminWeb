@@ -19,10 +19,10 @@
 ```bash
 npm install
 npm run dev      # http://localhost:5180
-npm run build    # dist/ (정적 파일. SPA라 모든 주소를 index.html로 돌려 주세요)
+npm run build && npm run start   # 운영 빌드 실행(Next.js 서버)
 ```
 
-- 기술: Vite 5 · React 18 · TypeScript · react-router 6 · 글꼴 Pretendard(npm). 다른 라이브러리 없음.
+- 기술: Next.js 16(App Router) · React 18 · TypeScript · 글꼴 Pretendard(npm). 다른 라이브러리 없음.
 - 브라우저: 최신 Chrome · Safari · Edge.
 
 ### 시험 계정(가짜 — 비밀번호 모두 `ormo-demo`, 2차 비밀번호 `1234`)
@@ -35,7 +35,7 @@ npm run build    # dist/ (정적 파일. SPA라 모든 주소를 index.html로 �
 ### 날짜(테스트 날짜 고정)
 - 앱의 '지금'은 `src/data/clock.ts` 하나예요. 기본은 실제 한국 시간이에요.
 - 주소에 `?now=2026-12-01T14:20`을 붙이면 그 탭은 그 시각으로 고정돼요(Figma 시안 기준 시각). `?now=real`이면 풀려요.
-- 배포본을 고정하려면 빌드 환경 변수 `VITE_ORMO_NOW=2026-12-01T14:20`.
+- 배포본을 고정하려면 빌드 환경 변수 `NEXT_PUBLIC_ORMO_NOW=2026-12-01T14:20`.
 - 가짜 데이터는 `DATA_BASE`(12월 1일 14:20) 기준으로 적고 `at()`으로 오늘에 맞춰 옮겨요. **서버가 붙으면 서버 시각을 그대로 쓰고 `at()`은 빼 주세요.**
 
 ## 3. 화면 ↔ 주소
@@ -92,7 +92,7 @@ DS 추가 · 정리 내용: `docs/DS_UPDATES_1203.md`, Date Picker 명세: `docs
 | 매장 · 사장님 · 메뉴 · 학교 · 회원 · 관리자 · 정책 | `store.ts`의 `actions.*` 이름 그대로 저장 API |
 
 **가짜라서 바꿔야 하는 것**
-- `src/pages/login/mockAuth.ts` — 로그인 · 5번 실패 잠금 · 비활성 계정.
+- `src/screens/login/mockAuth.ts` — 로그인 · 5번 실패 잠금 · 비활성 계정.
 - `src/layout/SecondPinDialog.tsx` — 2차 비밀번호(`1234`) · 틀린 횟수 · 잠김(지금은 탭 하나에 하나 → 서버가 계정별로).
 - `src/data/clock.ts`의 `at()` · `DATA_BASE` — 가짜 데이터 날짜 옮기기.
 - `src/data/dashboard.ts`의 30일 그래프 값 · 취소율 · 미정산 항목.

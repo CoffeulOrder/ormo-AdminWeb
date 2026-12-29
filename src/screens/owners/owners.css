@@ -1,0 +1,37 @@
+/* 2.2 사장님(v3) */
+.owners__empty { display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-height: 0; }
+.owners__empty .ds-result { width: 375px; }
+.m-body .owners__empty { padding-top: var(--spacing-40); }
+
+/* 상세: 묶음 안 간격 4(제목 · 안내 · 줄) · 매장 List Item은 좌우 여백 0 */
+.owners .d-section { gap: var(--spacing-4); }
+.owners .ds-list-item { padding: var(--spacing-16) 0; }
+.owners__reveal { color: var(--text-tertiary); }
+
+/* 모바일 목록(1052 모바일 목록): 검색 → 칩 → 줄 목록 · 위 여백 24 */
+.owners--m-body { padding-top: var(--spacing-24); }
+
+/* 모바일 상세(v3): 카드 없이 제목 → 구분선 → 묶음마다 위 구분선 + 20 · 아래는 Bottom CTA(128)만큼 비워요 */
+.owners-m { display: flex; flex-direction: column; gap: var(--spacing-16); padding: var(--spacing-24) var(--spacing-20) calc(128px + var(--spacing-24)); }
+.owners-m__titles { display: flex; flex-direction: column; gap: var(--spacing-4); }
+.owners-m__content {
+  display: flex; flex-direction: column; gap: var(--spacing-20);
+  padding-top: var(--spacing-16); border-top: var(--border-thin) solid var(--border-default);
+}
+.owners-m__content > .d-section + .d-section { padding-top: var(--spacing-20); border-top: var(--border-thin) solid var(--border-default); }
+
+/* 창 안 form은 틀에 영향 없이(창의 세로 간격 24를 그대로 써요) */
+.owners-form { display: contents; }
+/* 두 칸 한 줄(상호·대표자 / 사업자등록번호·연락처) — 모바일 창(350)은 한 칸씩 */
+.owners-form__pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-12); align-items: start; }
+@media (max-width: 767px) { .owners-form__pair { grid-template-columns: 1fr; gap: var(--spacing-24); } }
+
+/* 스낵바(2.2.10 · 2.2.13): 본문 왼쪽 20 · 화면 아래 24 / 모바일은 가운데(아래 CTA 위) */
+.owners__snack { bottom: var(--spacing-24); }
+.owners__snack--desktop { left: calc(var(--layout-nav-width) + var(--spacing-20)); }
+.owners__snack--tablet { left: calc(var(--layout-nav-rail-width) + var(--spacing-20)); }
+.owners__snack--mobile { left: 50%; transform: translateX(-50%); }
+.owners__snack--cta { bottom: calc(128px + var(--spacing-24)); }
+
+/* 창이 화면보다 길면(모바일 2.2.7 · 작은 노트북) 창 안에서 스크롤 — 공통 .dialog에는 넘침 처리가 없어서 사장님 창만 */
+.dialog:has(> .owners-form) { max-height: calc(100dvh - var(--spacing-40)); overflow-y: auto; overscroll-behavior: contain; }
