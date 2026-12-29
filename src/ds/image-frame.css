@@ -1,0 +1,8 @@
+/* DS Image Frame · Content Placeholder — 값: figma-export/ds/Image_Frame__1515_29948.json */
+.ds-image-frame { position: relative; display: block; flex: none; overflow: hidden; background: var(--fill-neutral-weak); }
+.ds-image-frame--r-md { border-radius: var(--radius-md); }
+.ds-image-frame--r-14 { border-radius: var(--radius-14); }
+.ds-image-frame--r-lg { border-radius: var(--radius-lg); }
+.ds-image-frame__placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--icon-tertiary); }
+.ds-image-frame__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ds-image-frame__stroke { position: absolute; inset: 0; border: var(--border-thin) solid var(--border-default); border-radius: inherit; pointer-events: none; }

@@ -1,0 +1,20 @@
+/* 0.1 로그인 — Login(폭 480 · 간격 32) = Head(로고 87 · 간격 12 · 제목) / Form(간격 16) / Bottom CTA(아래 32) */
+.login {
+  display: flex; flex-direction: column; align-items: center;
+  min-height: 100vh; min-height: 100dvh; padding: 0 var(--spacing-20);
+  background: var(--background-default);
+}
+.login__box { display: flex; flex-direction: column; gap: var(--spacing-32); width: 480px; flex: none; }
+@media (max-width: 767px) { .login__box { width: 100%; } } /* 모바일: 화면 − 40(좌우 20) */
+.login__head { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-12); }
+.login__logo { display: block; width: 87px; height: 36.94px; } /* Figma ORMO Logo 87 × 36.94 */
+.login__title { width: 100%; text-align: center; color: var(--text-strong); text-wrap: balance; }
+.login__fields { display: flex; flex-direction: column; gap: var(--spacing-16); }
+
+/* 비밀번호 보기(칸 오른쪽 끝 아이콘 24) — 포커스면 Icon/Primary, 아니면 Icon/Tertiary(DS 기본) */
+.login__eye { display: inline-flex; flex: none; color: var(--icon-tertiary); }
+.ds-input:focus-within:not(.ds-input--invalid) .login__eye { color: var(--icon-primary); }
+
+/* Bottom CTA: 버튼 1개(좌우 0) + Lower Item(위 8 · Ghost M 안 글 위 8) + 아래 32 */
+.login__cta { display: flex; flex-direction: column; padding-bottom: var(--spacing-32); }
+.login__help { padding: var(--spacing-16) var(--spacing-24) var(--spacing-8); text-align: center; color: var(--text-tertiary); }

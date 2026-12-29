@@ -1,0 +1,9 @@
+/* DS Menu Card — Frame: 20 · 간격 12 · 가운데 / Content: 간격 8 / Stack: 간격 4 */
+.ds-menu-card { display: flex; align-items: center; gap: var(--spacing-12); padding: var(--spacing-20); background: var(--background-default); }
+.ds-menu-card__content { display: flex; flex-direction: column; gap: var(--spacing-8); flex: 1 1 0; min-width: 0; }
+.ds-menu-card__stack { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-4); }
+.ds-menu-card__name-price { display: flex; flex-direction: column; max-width: 100%; }
+.ds-menu-card__name, .ds-menu-card__price { color: var(--text-primary); }
+.ds-menu-card__desc { color: var(--text-secondary); }
+/* State=Sold out: 글·사진 투명도 50%(Figma 변형 값) */
+.ds-menu-card--soldout .ds-menu-card__content, .ds-menu-card--soldout .ds-menu-card__image { opacity: 0.5; }

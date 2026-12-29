@@ -1,7 +1,7 @@
 # ORMO 관리자 웹 — Figma와 같게 만들기 (작업 규칙 · 도구)
 
 목표: Figma 관리자 웹 화면과 **픽셀 단위로 같은** React 화면 + Figma 프로토타입 연결과 같은 동작.
-기준 구현은 `src/pages/orders/` (3. 주문 12장, 2배 기준 차이 0.00~0.04%). 화면을 고치거나 새로 만들 때 이 패턴을 따라요.
+기준 구현은 `src/screens/orders/` (3. 주문 12장, 2배 기준 차이 0.00~0.04%). 화면을 고치거나 새로 만들 때 이 패턴을 따라요.
 
 ## 1. 원본 데이터 (`figma-export/`, 읽기 전용)
 - `manifest.json` — 화면 목록(key = Figma 노드 id `1052:65611` → `1052-65611`, 이름, 크기)
@@ -33,7 +33,7 @@
 - DS 부품: `src/ds` (Button, IconButton, Badge, Chip, TextInput, Field, Textarea, Tabs, Callout, Switch, Checkbox, Radio, ListItem(trailing), Snackbar, Result, ScrollFog, BottomCTA, Step, DataTable/TH/TD, Pagination, SideNav, MobileTopBar, Icon). 새 부품(예: StoreCard, MenuCard, SegmentedControl)은 **새 파일**로 `src/ds/`에 만들고 값은 `ds/*.json`에서.
 - 화면 틀: `src/layout` — `AdminLayout`(데스크톱 내비 240 / 태블릿 72 / 모바일 위 바 + ☰ 덮개), `DetailPanel`(오른쪽 440, 태블릿은 Dim+덮개, 넘치면 Scroll Fog), `Dialog`(가운데 창 560 / 모바일 화면−40), `ChipMenu`(칩 + DS Menu), `DSection`/`DRow`(상세 묶음·줄), `layout.css`(`.split .list-pane .toolbar .detail-pane .m-body .m-filters .m-list .m-row .m-fab .m-detail .m-cta .dialog__*`).
 - 반응형: `useBreakpoint()` → 'desktop'(≥1280) · 'tablet'(768~1279) · 'mobile'(≤767). 화면 하나의 세 크기 모두 이 한 페이지 컴포넌트에서.
-- 화면 이동 = 주소(react-router). 이동은 `useGo()`(View Transition으로 Figma Dissolve 200ms Ease out 재현), 창 열기/닫기 같은 상태 변경은 `withTransition(() => set…)`.
+- 화면 이동 = 주소(Next.js App Router, `src/lib/router-compat.ts`로 react-router 시절 훅 모양 그대로 유지). 이동은 `useGo()`(View Transition으로 Figma Dissolve 200ms Ease out 재현), 창 열기/닫기 같은 상태 변경은 `withTransition(() => set…)`.
 - 데이터: `src/data/fixtures.ts`(Figma에 적힌 값 그대로) · `store.ts`(`useDB()`, `sel`, `actions`) · `format.ts`(금액·시각·가리기·상태 라벨/톤). 화면에 보이는 글은 데이터에서 만들어요(하드코딩 최소). 필요한 데이터·action은 **추가만** 해요(기존 값 바꾸지 않기).
 - 접근성: 아이콘 버튼 `label`, 표 줄 `rowLabel`, 창 `role=dialog`, 스위치 `role=switch` (부품이 이미 처리).
 - 주석·문구는 한국어, 짧은 해요체.

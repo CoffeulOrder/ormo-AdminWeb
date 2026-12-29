@@ -1,0 +1,58 @@
+/* 1.1.1 대시보드 — 회색 앱 배경 위 흰 카드(r16)들, 카드 사이 16 (Figma 'Dashboard') */
+.dash { display: flex; flex-direction: column; gap: var(--spacing-16); flex: 1 1 0; min-height: 0; overflow-y: auto; }
+/* 데스크톱·태블릿: 스크롤 칸을 본문 여백(24)까지 넓혀 창 끝에서 자연스럽게 넘어가요(창이 낮을 때 카드가 24 안쪽에서 잘려 보이지 않게) */
+.app-dt__main > .dash { margin: calc(-1 * var(--spacing-24)); padding: var(--spacing-24); }
+.dash__head { flex: none; }
+.dash__head .toolbar { padding-top: 0; } /* 흰 판 밖이라 위 여백 없이 본문 여백 24에서 바로 시작해요 */
+.dash-card { background: var(--background-default); border-radius: var(--radius-lg); }
+
+/* KPI: 흰 카드 안 칸 5개, 칸 사이 세로 구분선 · 칸 안쪽 좌우 24 · 이름↔값 8 */
+.dash-kpi { flex: none; padding: var(--spacing-20) 0; }
+.dash-kpi__stats .ds-stats__cell,
+.dash-kpi__stats .ds-stats__cell:first-child { gap: var(--spacing-8); padding: 0 var(--spacing-24); }
+
+/* 그래프 | 주의 목록 2단 — 주의 목록 폭 고정(데스크톱 384 · 태블릿 320) */
+.dash__body { display: flex; align-items: flex-start; gap: var(--spacing-16); flex: none; }
+.dash__charts { display: flex; flex-direction: column; gap: var(--spacing-16); flex: 1 1 0; min-width: 0; }
+
+/* 그래프 카드: 머리(제목 · 세그먼트 200) → 오늘 값 → 막대 → 날짜 축 */
+.dash-chart { display: flex; flex-direction: column; gap: var(--spacing-16); padding: var(--spacing-16) var(--spacing-20); }
+.dash-chart__head { display: flex; align-items: center; gap: var(--spacing-8); }
+.dash-chart__spacer { flex: 1 1 0; min-width: 1px; }
+.dash-chart__seg { width: 200px; flex: none; }
+.dash-chart__sum { margin: 0; }
+.dash-chart__axis { display: flex; justify-content: space-between; }
+.dash-bars { display: flex; justify-content: space-between; align-items: flex-end; flex: none; }
+.dash-bar {
+  display: block; flex: none; width: 16px;
+  background: var(--fill-brand-weak); border-radius: var(--control-radius-32) var(--control-radius-32) 0 0;
+}
+.dash-bar--today { background: var(--fill-brand); }
+
+/* 확인이 필요해요: 제목 + 개수 배지 → 2줄 List Item(좌우 여백 없음 · ›) */
+.dash-alerts { display: flex; flex-direction: column; gap: var(--spacing-4); flex: none; width: 384px; padding: var(--spacing-16) var(--spacing-20); }
+.dash-alerts__head { display: flex; align-items: center; gap: var(--spacing-8); }
+.dash-alerts__list { display: flex; flex-direction: column; gap: var(--spacing-4); }
+.dash-alerts__item.ds-list-item { padding: var(--spacing-16) 0; }
+.dash-alerts__empty { margin: 0; padding: var(--spacing-16) 0; }
+
+@media (max-width: 1279px) {
+  .dash-alerts { width: 320px; }
+  .dash-bar { width: 10px; }
+}
+
+/* 모바일: 흰 배경 · 카드 대신 위 구분선 · KPI 2열 → 주의 목록 → 그래프 */
+.dash-m { display: flex; flex-direction: column; gap: var(--spacing-16); padding: var(--spacing-24) var(--spacing-20); }
+.dash-m__kpi { display: flex; flex-direction: column; gap: var(--spacing-16); }
+.dash-m__stats .ds-stats__cell { gap: var(--spacing-8); }
+.dash-m__stats--line { padding-top: var(--spacing-16); border-top: var(--border-thin) solid var(--border-default); }
+.dash-m__alerts {
+  display: flex; flex-direction: column; gap: var(--spacing-4);
+  padding-top: var(--spacing-16); border-top: var(--border-thin) solid var(--border-default);
+}
+.dash-chart--flat { padding: var(--spacing-16) 0 0; border-top: var(--border-thin) solid var(--border-default); }
+@media (max-width: 767px) {
+  .dash-bar { width: 6px; }
+}
+/* Figma는 한글 줄을 글자 단위로 바꿔요(태블릿 좁은 칸 '못했어 / 요') — 설명 줄만 같게 */
+.dash-alerts__item .ds-list-item__desc { word-break: normal; }

@@ -1,0 +1,45 @@
+/* 3.2 정산 — 값은 Figma 3.2.x 화면에서. 색·간격·모서리는 토큰만 */
+
+/* 정산표|달력 세그먼트: 폭 335 고정(디자이너가 정함) */
+.settle__seg { width: 335px; flex: none; }
+
+/* 결과 없음 · 아직 정산 없는 달 */
+.settle__empty { display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-height: 0; }
+.settle__empty .ds-result { width: 375px; }
+.settle-m .settle__empty { padding-top: var(--spacing-40); }
+
+/* 완료 스낵바: 본문 왼쪽 아래(왼쪽 20 · 아래 24) — Figma 3.2.6~3.2.8 */
+.settle__snack { position: absolute; left: var(--spacing-20); bottom: var(--spacing-24); z-index: 50; }
+.settle__snack--m { position: fixed; left: 50%; transform: translateX(-50%); }
+
+/* 달력(3.2.5): 테두리 판 r16 · 안쪽 8 / 요일 줄 36 / 주마다 위 선 + 날짜 칸 92(안쪽 8 · 간격 4) */
+.settle-cal {
+  display: flex; flex-direction: column; flex: none; padding: var(--spacing-8);
+  border: var(--border-thin) solid var(--border-default); border-radius: var(--radius-lg);
+}
+.settle-cal__week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: var(--border-thin) solid var(--border-default); }
+.settle-cal__week--head { border-top: 0; }
+.settle-cal__weekday { padding: var(--spacing-8); color: var(--text-tertiary); }
+.settle-cal__day { display: flex; flex-direction: column; gap: var(--spacing-4); min-height: 92px; padding: var(--spacing-8); min-width: 0; }
+.settle-cal__day:has(> .settle-cal__btn) { padding: 0; }
+.settle-cal__day--today { background: var(--fill-brand-weak); }
+.settle-cal__btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-4); flex: 1 1 0;
+  padding: var(--spacing-8); text-align: left; transition: background-color 120ms ease-out;
+}
+.settle-cal__btn:hover, .settle-cal__btn:active { background: var(--fill-pressed); }
+.settle-cal__date { color: var(--text-primary); }
+.settle-cal__amount { color: var(--text-tertiary); }
+
+/* 정산서 창: 묶음 사이 16(Figma Dialog 간격 16) */
+.dialog.settle-dialog { gap: var(--spacing-16); }
+.settle-dialog__rows { display: flex; flex-direction: column; gap: var(--spacing-16); }
+
+/* 모바일(3.2.2 모바일): 흰 배경 · 안쪽 24/20 · 간격 16, 목록은 위 선 + 위 16 */
+.settle-m { display: flex; flex-direction: column; gap: var(--spacing-16); padding: var(--spacing-24) var(--spacing-20); }
+.settle-m__head { display: flex; gap: var(--spacing-8); }
+.settle-m__list { display: flex; flex-direction: column; padding-top: var(--spacing-16); border-top: var(--border-thin) solid var(--border-default); }
+/* 상태 줄: 배지만 있는 값 칸은 줄 높이 40 안 가운데(글자 줄 높이로 늘어나지 않게) */
+.settle-dialog .d-row__value:has(> .ds-badge) { display: flex; align-items: center; }
+/* 판보다 내용이 길면(태블릿 달력 · 줄이 많은 달) 판 안에서 스크롤해요 */
+.list-pane.settle__pane { overflow-y: auto; }

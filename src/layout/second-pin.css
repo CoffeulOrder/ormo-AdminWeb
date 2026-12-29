@@ -1,0 +1,6 @@
+/* 0.2 2차 비밀번호 창 — 폭은 PIN Pad에 맞춰요(Figma Hug 376) · 위 32 · 옆/아래 24 · 간격 24 · 모서리 24 */
+.dialog.second-pin { width: auto; align-items: center; }
+.second-pin__text { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-8); align-self: stretch; text-align: center; contain: inline-size; } /* 긴 제목이 창 폭을 늘리지 않게 */
+.second-pin__title { color: var(--text-strong); }
+.second-pin__message { color: var(--text-danger); white-space: pre-line; }
+@media (max-width: 767px) { .dialog.second-pin { width: calc(100vw - 40px); } }

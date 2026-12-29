@@ -1,0 +1,115 @@
+@import 'pretendard/dist/web/static/Pretendard-Regular.css';
+@import 'pretendard/dist/web/static/Pretendard-Medium.css';
+@import 'pretendard/dist/web/static/Pretendard-SemiBold.css';
+@import 'pretendard/dist/web/static/Pretendard-Bold.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--text-primary);
+  background: var(--background-default);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  word-break: keep-all;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+/* 화면 전환 = Figma 프로토타입 Dissolve 200ms Ease out */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0, 0, 0.58, 1);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.c-primary { color: var(--text-primary); }
+.c-secondary { color: var(--text-secondary); }
+.c-tertiary { color: var(--text-tertiary); }
+.c-quaternary { color: var(--text-quaternary); }
+.c-strong { color: var(--text-strong); }
+.c-brand { color: var(--text-brand); }
+.c-danger { color: var(--text-danger); }
+.c-success { color: var(--text-success); }
+.c-on-fill { color: var(--text-on-fill); }
+
+/* Figma Hug 글자 = 정수 폭(lib/hugText.ts가 min-width를 채워요) */
+.hug { display: inline-block; flex: none; white-space: nowrap; }
+
+/* Figma와 브라우저의 글꼴 높이 반올림 차이 보정(측정: tools/textshift.py, 2x 기준)
+   16px·24px 글자는 브라우저가 1px 위에 그려요 → 배치는 그대로 두고 글자만 1px 내려요. */
+.t-body-md-regular, .t-body-md-medium, .t-body-md-semibold, .t-body-md-bold,
+.t-display-xs-bold, .ds-input__control, .ds-textarea__control { position: relative; top: 1px; }

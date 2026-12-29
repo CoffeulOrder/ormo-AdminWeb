@@ -1,0 +1,42 @@
+/* 4.1 회원 관리 — 값은 Figma 4.1.x 프레임 그대로(토큰만) */
+
+/* 상세 묶음: 제목 줄과 줄 사이 · 줄끼리 4(Figma Section g4) */
+.members .d-section, .members-m-detail .d-section { gap: var(--spacing-4); }
+/* 시안 상세엔 아래 흐림이 없어요(스크롤 끝 줄이 그대로 잘려 보여요) */
+.members .detail-pane__fog { display: none; }
+/* 태블릿 덮개 패널: 시안은 모서리 없이 화면 오른쪽 끝에 붙어요 */
+.members .detail-pane--overlay { border-radius: 0; }
+
+/* 주문 이력 줄 — DS List Item(2줄 · ›) 옆 여백 0 */
+.members-history__item.ds-list-item { padding: var(--spacing-16) 0; }
+.members-history__empty { padding: var(--spacing-16) 0; }
+
+/* 아래 버튼: [탈퇴 처리 120 | 이용 제한하기 나머지] */
+.members-actions { display: flex; gap: var(--spacing-8); }
+.members-actions__weak { flex: none; width: auto; min-width: var(--button-min-width); }
+.members-actions__main { flex: 1 1 0; min-width: 0; }
+
+/* 결과 없음 */
+.members__empty { display: flex; justify-content: center; padding-top: var(--spacing-40); }
+.members__empty .ds-result { width: 375px; max-width: 100%; }
+
+/* 스낵바: 데스크톱은 목록 판 왼쪽 아래(내비 + 20 · 아래 24), 태블릿은 내비 72 + 20 */
+.members__snack { left: calc(var(--layout-nav-width) + var(--spacing-20)); bottom: var(--spacing-24); }
+.members__snack--t { left: calc(var(--layout-nav-rail-width) + var(--spacing-20)); bottom: var(--spacing-24); }
+.members__snack--m { left: 50%; transform: translateX(-50%); bottom: var(--spacing-24); }
+/* 모바일 상세는 아래 버튼(흐림 40 + 버튼 56 + 아래 32) 위로 띄워요 */
+.members__snack--m-cta { bottom: calc(var(--spacing-40) + var(--height-xl) + var(--spacing-32) + var(--spacing-24)); }
+
+/* ── 모바일 ── */
+.members-m-body { padding-top: var(--spacing-24); }
+/* 상세: 위 24 · 옆 20 · 제목 묶음 → 구분선 → 지표 · 회원 정보 · 주문 이력(묶음 위 구분선 + 20) */
+.members-m-detail { display: flex; flex-direction: column; gap: var(--spacing-16); padding: var(--spacing-24) var(--spacing-20) calc(var(--spacing-40) + var(--height-xl) + var(--spacing-32) + var(--spacing-24)); }
+.members-m-detail__titles { gap: var(--spacing-4); flex: none; }
+.members-m-detail__content {
+  display: flex; flex-direction: column; gap: var(--spacing-20);
+  padding-top: var(--spacing-16); border-top: var(--border-thin) solid var(--border-default);
+}
+.members-m-detail__content > .d-section { padding-top: var(--spacing-20); border-top: var(--border-thin) solid var(--border-default); }
+/* 아래 버튼: [탈퇴 처리 142 | 이용 제한하기 나머지] */
+/* 모바일도 DS 짝 버튼 규칙(보조 = 글자 폭 + 최소 폭) */
+.members-m-cta .members-actions__main { flex: 1 1 0; min-width: 0; }
